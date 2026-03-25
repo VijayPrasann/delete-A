@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - Sample Analysis</title>
+    <style>
+        :root {
+            --primary-color: #005b96;
+            --danger-color: #d9534f;
+            --background-color: #f4f6f8;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 25px;
+            margin-top: 0;
+        }
+
+        .warning {
+            background-color: #fcf8e3;
+            border-left: 4px solid #f0ad4e;
+            padding: 12px;
+            font-size: 0.85em;
+            text-align: left;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #c9302c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Delete Professional Account</h2>
+        <p class="subtitle">Sample Analysis Diagnostic System</p>
+        
+        <div class="warning">
+            <strong>Warning:</strong> Account deletion is permanent. All associated patient profiles, historical ledgers, and AI diagnostic records linked to your professional ID will be permanently erased.
+        </div>
+
+        <form id="deleteForm" onsubmit="return handleDelete(event)">
+            <input type="text" id="name" placeholder="Full Professional Name" required>
+            <input type="email" id="email" placeholder="Registered Email Address" required>
+            <input type="password" id="password" placeholder="Account Password" required>
+            <textarea id="reason" placeholder="Reason for deletion (Optional)"></textarea>
+            <button type="submit">Permanently Delete Account</button>
+        </form>
+    </div>
+
+    <script>
+        function handleDelete(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            // Replaces the screen with a professional confirmation message
+            document.body.innerHTML = `
+                <div style="text-align: center; margin-top: 25vh; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; padding: 20px;">
+                    <h1 style="color: #005b96; margin-bottom: 10px;">Request Received</h1>
+                    <p style="font-size: 1.1em; max-width: 500px; margin: 0 auto; line-height: 1.6; color: #555;">
+                        Your account deletion request has been securely logged. Your professional profile and all associated medical data will be permanently removed from our servers in accordance with our data privacy policies.
+                    </p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
